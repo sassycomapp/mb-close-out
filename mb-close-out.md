@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out"
 doc-id: "mb-c0e15a53"
-updated: "2026-10-23"
+updated: "2026-11-04"
 ---
 # mb-close-out
 
@@ -53,6 +53,7 @@ Fully literal, in this order:
 1. The `AGENTS.md` copy line from Step 6.3, when there is one.
 2. Any line produced by Rules 1, 2 or 6.
 3. `bash /mnt/c/mybizz/scripts/commit-all.sh "close-out: <topic>"`
+4. For each app code repository whose project documents changed at Step 6.3: `cd <repository path> && git pull --no-rebase && git add theme/assets/docs && git commit -m "close-out: <topic>" && git push`. Commit all does not cover app code repositories, and the pull takes in any change the Anvil editor made first.
 
 The developer pastes the output back.
 
