@@ -1,7 +1,7 @@
 ---
 title: "mb-close-out"
 doc-id: "mb-c0e15a53"
-updated: "2026-11-04"
+updated: "2026-12-14"
 ---
 # mb-close-out
 
@@ -10,7 +10,7 @@ Closes out the current session and its task in one run. Invoked as `/mb-close-ou
 ## Rules
 
 1. The agent never commits, pushes, runs a Git command that changes anything, or uses credentials. Each such action is a line in the developer's terminal block.
-2. The agent never approves a grant. When a read or write is blocked, it hands the developer exactly `mg-grant --path <folder> --count N`, with the count the work needs.
+2. The agent never approves its own access. A write outside the current project goes through the file tools, and the developer approves or denies it with the Claude app's button. A blocked terminal command is reported, never reworded.
 3. A denial is final. It is never retried, reshaped or routed around; it becomes a developer-run line.
 4. One approval gate (Step 5). After it, execution only.
 5. A terminal block contains only known values. A value that exists only in an earlier block's output goes into a second, fully literal block.
@@ -30,7 +30,7 @@ Write the session summary as a file, `sessions/<YYYY-MM-DD>-<short-slug>.md`: in
 
 ## Step 3 — Project documents
 
-When the session worked in one of the three projects (mb-3-cs, mb-4-ecom, pdlf), run `/mb-project-docs` up to its Step 6. Its presentation goes into the gate message. Otherwise skip this step.
+When the session worked in `mb-1-fda`, `mb-2-subs`, `mb-3-cs`, `mb-4-ecom` or `pdlf`, run `/mb-project-docs` up to its Step 6. Its presentation goes into the gate message. Otherwise skip this step.
 
 ## Step 4 — Changed files
 
