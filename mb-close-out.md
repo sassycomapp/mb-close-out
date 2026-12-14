@@ -10,7 +10,7 @@ Closes out the current session and its task in one run. Invoked as `/mb-close-ou
 ## Rules
 
 1. The agent never commits, pushes, runs a Git command that changes anything, or uses credentials. Each such action is a line in the developer's terminal block.
-2. The agent never approves its own access. A write outside the current project goes through the file tools, and the developer approves or denies it with the Claude app's button. A blocked terminal command is reported, never reworded.
+2. The agent never approves its own access. In a project workspace (`Projects-<name>`), every write outside the project is refused; each such write becomes a fully literal line in the developer's terminal block (a log entry, for example, as `printf '%s\n' '<entry>' >> <file>`). A blocked terminal command is reported, never reworded.
 3. A denial is final. It is never retried, reshaped or routed around; it becomes a developer-run line.
 4. One approval gate (Step 5). After it, execution only.
 5. A terminal block contains only known values. A value that exists only in an earlier block's output goes into a second, fully literal block.
@@ -19,13 +19,13 @@ Closes out the current session and its task in one run. Invoked as `/mb-close-ou
 
 ## Step 1 — Session page
 
-Write the session summary as a file, `sessions/<YYYY-MM-DD>-<short-slug>.md`: in the current repository when it is on the commit-all list, otherwise in `C:\mybizz\mybizz-config-docs\sessions\`. Body only; the commit hook adds the frontmatter, and commit all imports the page into GBrain. Never write it with `put_page` or `gbrain capture`: those write directly into a source's folder, which needs a source owner, and no source has one. One screen: what was done and the evidence, the decisions and standards the developer set, quirks, the documents written or changed, what is open. The documents hold the detail; the page says what happened and where to look.
+Write the session summary as a file, `sessions/<YYYY-MM-DD>-<short-slug>.md`: in a project workspace, in the project's library (`/mnt/c/dev/dev-{slug}/{slug}-project-library/sessions/`); in any other workspace, in the repository the session worked in when it is on the commit-all list, otherwise in `C:\mybizz\mybizz-config-docs\sessions\`. Body only; the commit hook adds the frontmatter, and commit all imports the page into GBrain. Never write it with `put_page` or `gbrain capture`: those write directly into a source's folder, which needs a source owner, and no source has one. One screen: what was done and the evidence, the decisions and standards the developer set, quirks, the documents written or changed, what is open. The documents hold the detail; the page says what happened and where to look.
 
 ## Step 2 — Candidate facts
 
 - Durable rules, decisions and gotchas only. One claim each. Skip any fact a committed document already states. A session with no facts says so.
 - Route each fact: **advisory** (the default: context, pointers, findings that only need to be found again) or **governed** (rules, decisions and procedures that must be trusted later without re-checking). When unclear, ask one focused question at the gate.
-- For each governed fact, write one fact file named `<YYYY-MM-DD>-<slug>.md`: in the `facts/` folder of the current repository when it is on the commit-all list, otherwise in `C:\mybizz\mybizz-config-docs\facts\`. Body only; the commit hook adds the frontmatter.
+- For each governed fact, write one fact file named `<YYYY-MM-DD>-<slug>.md`: in the `facts/` folder of the same repository as the session page (Step 1), otherwise in `C:\mybizz\mybizz-config-docs\facts\`. Body only; the commit hook adds the frontmatter.
 - For each fact file, run `mb-submit-memory` Steps 1–4. Its reports go into the gate message.
 
 ## Step 3 — Project documents
