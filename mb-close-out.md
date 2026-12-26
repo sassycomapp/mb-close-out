@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # mb-close-out
 
-Closes out the current session and its task in one run. Invoked as `/mb-close-out`. Explicit invocation only; never auto-trigger. It executes the existing scripts and skills; it replaces none of them.
+Closes out the current session and its task in one run. Invoked as `/mb-close-out`. Explicit invocation only; never auto-trigger. The one exception is a PDLF run, whose leading session follows the section In a PDLF run, below, at each planned stop. It executes the existing scripts and skills; it replaces none of them.
 
 ## Rules
 
@@ -76,6 +76,22 @@ curl -s -X POST http://127.0.0.1:8321/memory/<memory-id>/review \
 - Governed facts: `grep "remembered as fact" /tmp/memory-governor-worker.log | tail -10` is the record of what landed and its fact numbers. If recall shows nothing but the worker log confirms the write, the fact exists; never re-submit.
 - The governor review queue must be empty before the close-out ends.
 - Report: the session page, facts with their numbers, project documents, the commit summary, anything flagged.
+
+## In a PDLF run
+
+A PDLF run (a session started with `/pdlf-init`, and the step sessions it starts) is closed out by the agent itself, in two parts. The developer's `/pdlf-init` is the invocation.
+
+**At the end of each step:** Step 1 only, by the session that did the step. The page also has the heading `## Facts for approval`: the candidate facts of Step 2, one claim each, with their routing, or "none". Nothing is sent to memory. The project's repositories are then saved with `bash /mnt/c/mybizz/scripts/pdlf-commit.sh`, the one exception to Rule 1; it takes the project's own repositories only.
+
+**At a planned stop,** by the leading session, for everything since the last stop:
+
+1. Step 2 for the facts of every session page of the stretch, joined into one list without repeats. Step 3 once. Step 4 is left out: no `commit-all`, no docmap.
+2. Step 5, joined with the question of the planned stop, so that the developer answers once. The changes the run prepared for files outside the project are in the same message.
+3. Step 6. Then save the project library with `pdlf-commit.sh`.
+4. Step 7 only when there is a line for it: an `AGENTS.md` copy line, a prepared file outside the project, or a refused write. It ends with `commit-all` only when a repository outside the project changed. Step 8 as written.
+5. Step 9 without the check of `commit-all` where none ran: every repository of the project says `SAVED`, and the governor review queue is empty.
+
+Where nothing needs the developer's hand, there is no terminal block.
 
 ## Completion status
 
