@@ -2,6 +2,8 @@
 title: "mb-close-out"
 doc-id: "mb-c0e15a53"
 updated: "2026-12-26"
+type: system
+aliases: ["mb-c0e15a53"]
 ---
 # mb-close-out
 
